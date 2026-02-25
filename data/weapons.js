@@ -94,6 +94,11 @@ const WEAPONS = {
         { id: "ivaldi", name: "イヴァルディ", type: "light", might: 15, weight: 10, hit: 90, crit: 5, range: [1, 2], rank: "S" },
     ],
 
+    // ===== 竜石・ブレス =====
+    dragon: [
+        { id: "dragonstone", name: "竜石", type: "dragon", might: 16, weight: 1, hit: 90, crit: 0, range: [1], rank: "Prf" },
+    ],
+
     // ===== 闇魔法 =====
     dark: [
         { id: "flux", name: "ミィル", type: "dark", might: 7, weight: 8, hit: 80, crit: 0, range: [1, 2], rank: "D" },
@@ -115,6 +120,7 @@ const WEAPON_TYPES = {
     anima: { name: "理魔法", category: "magical" },
     light: { name: "光魔法", category: "magical" },
     dark: { name: "闇魔法", category: "magical" },
+    dragon: { name: "竜石・ブレス", category: "magical" },
 };
 
 // 武器相性 (有利な組み合わせ)

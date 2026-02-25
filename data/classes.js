@@ -65,6 +65,9 @@ const CLASSES = {
     journeyman: { name: "見習い戦士", critBonus: 0, weapons: ["axe"], movement: "foot" },
     recruit: { name: "見習い兵士", critBonus: 0, weapons: ["lance"], movement: "foot" },
     pupil: { name: "見習い魔道士", critBonus: 0, weapons: ["anima"], movement: "foot" },
+    super_journeyman: { name: "かけだし戦士", critBonus: 0, weapons: ["axe", "bow"], movement: "foot" },
+    super_recruit: { name: "新人兵士", critBonus: 0, weapons: ["lance", "sword"], movement: "foot" },
+    super_pupil: { name: "魔道士見習い", critBonus: 0, weapons: ["anima", "light", "dark"], movement: "foot" },
 
     // ===== その他 =====
     dancer: { name: "踊り子", critBonus: 0, weapons: ["sword"], movement: "foot" },

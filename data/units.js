@@ -27,7 +27,7 @@ const UNITS = [
 
     // ===== 騎兵系 =====
     {
-        id: "seth", name: "セス", classId: "paladin", className: "パラディン", defaultWeapon: "silver_lance",
+        id: "seth", name: "ゼト", classId: "paladin", className: "パラディン", defaultWeapon: "silver_lance",
         gender: "male", advancedClassName: "パラディン(男)",
         baseLevel: 1, baseClass: "パラディン(男)",
         baseStats: { hp: 30, str: 14, skl: 13, spd: 12, lck: 12, def: 11, res: 8, con: 11 },
@@ -82,13 +82,49 @@ const UNITS = [
         ccBonus: { hp: 4, str: 2, skl: 2, spd: 3, lck: 0, def: 2, res: 3, con: 2 },
         ccFlag: 1
     },
+    // アメリア（見習い→下級→上級の2段階CC）
     {
-        id: "amelia", name: "アメリア", classId: "general", className: "ジェネラル", defaultWeapon: "silver_lance",
+        id: "amelia_general", name: "アメリア(ジェネラル)", classId: "general", className: "ジェネラル", defaultWeapon: "silver_lance",
         gender: "female", advancedClassName: "ジェネラル",
         baseLevel: 1, baseClass: "見習い兵士",
         baseStats: { hp: 16, str: 3, skl: 3, spd: 4, lck: 6, def: 3, res: 1, con: 4 },
         growthRates: { hp: 0.60, str: 0.35, skl: 0.40, spd: 0.45, lck: 0.50, def: 0.30, res: 0.15 },
-        ccBonus: { hp: 6, str: 3, skl: 3, spd: 4, lck: 0, def: 4, res: 4, con: 8 },
+        isTrainee: true,
+        ccBonus1: { hp: 2, str: 1, skl: 1, spd: 1, lck: 0, def: 2, res: 0, con: 4 },
+        ccBonus2: { hp: 3, str: 2, skl: 3, spd: 2, lck: 0, def: 3, res: 3, con: 1 },
+        ccFlag: 1
+    },
+    {
+        id: "amelia_paladin", name: "アメリア(パラディン)", classId: "paladin", className: "パラディン", defaultWeapon: "silver_lance",
+        gender: "female", advancedClassName: "パラディン(女)",
+        baseLevel: 1, baseClass: "見習い兵士",
+        baseStats: { hp: 16, str: 3, skl: 3, spd: 4, lck: 6, def: 3, res: 1, con: 4 },
+        growthRates: { hp: 0.60, str: 0.35, skl: 0.40, spd: 0.45, lck: 0.50, def: 0.30, res: 0.15 },
+        isTrainee: true,
+        ccBonus1: { hp: 1, str: 2, skl: 2, spd: 2, lck: 0, def: 0, res: 0, con: 3 },
+        ccBonus2: { hp: 1, str: 1, skl: 1, spd: 2, lck: 0, def: 1, res: 2, con: 0 },
+        ccFlag: 1
+    },
+    {
+        id: "amelia_great_knight", name: "アメリア(グレートナイト)", classId: "great_knight", className: "グレートナイト", defaultWeapon: "silver_lance",
+        gender: "female", advancedClassName: "グレートナイト",
+        baseLevel: 1, baseClass: "見習い兵士",
+        baseStats: { hp: 16, str: 3, skl: 3, spd: 4, lck: 6, def: 3, res: 1, con: 4 },
+        growthRates: { hp: 0.60, str: 0.35, skl: 0.40, spd: 0.45, lck: 0.50, def: 0.30, res: 0.15 },
+        isTrainee: true,
+        ccBonus1: { hp: 1, str: 2, skl: 2, spd: 2, lck: 0, def: 0, res: 0, con: 3 },
+        ccBonus2: { hp: 3, str: 1, skl: 1, spd: 2, lck: 0, def: 2, res: 2, con: 1 },
+        ccFlag: 1
+    },
+    {
+        id: "amelia_super", name: "アメリア(新人兵士)", classId: "super_recruit", className: "新人兵士", defaultWeapon: "silver_lance",
+        gender: "female", advancedClassName: "新人兵士",
+        baseLevel: 1, baseClass: "見習い兵士",
+        baseStats: { hp: 16, str: 3, skl: 3, spd: 4, lck: 6, def: 3, res: 1, con: 4 },
+        growthRates: { hp: 0.60, str: 0.35, skl: 0.40, spd: 0.45, lck: 0.50, def: 0.30, res: 0.15 },
+        isSuperTrainee: true,
+        ccBonus1: { hp: 0, str: 0, skl: 0, spd: 0, lck: 0, def: 0, res: 0, con: 0 },
+        ccBonus2: { hp: 3, str: 2, skl: 2, spd: 2, lck: 0, def: 2, res: 2, con: 0 },
         ccFlag: 1
     },
 
@@ -124,13 +160,49 @@ const UNITS = [
     },
 
     // ===== 斧系 =====
+    // ロス（見習い→下級→上級の2段階CC）
     {
-        id: "ross", name: "ロス", classId: "berserker", className: "狂戦士", defaultWeapon: "killer_axe",
+        id: "ross_hero", name: "ロス(勇者)", classId: "hero", className: "勇者", defaultWeapon: "brave_sword",
+        gender: "male", advancedClassName: "勇者",
+        baseLevel: 1, baseClass: "見習い戦士",
+        baseStats: { hp: 15, str: 5, skl: 2, spd: 3, lck: 7, def: 2, res: 0, con: 8 },
+        growthRates: { hp: 0.70, str: 0.50, skl: 0.35, spd: 0.30, lck: 0.40, def: 0.25, res: 0.20 },
+        isTrainee: true,
+        ccBonus1: { hp: 2, str: 2, skl: 1, spd: 1, lck: 0, def: 0, res: 0, con: 3 },
+        ccBonus2: { hp: 4, str: 1, skl: 2, spd: 2, lck: 0, def: 2, res: 2, con: 2 },
+        ccFlag: 1
+    },
+    {
+        id: "ross_warrior", name: "ロス(ウォーリア)", classId: "warrior", className: "ウォーリア", defaultWeapon: "silver_axe",
+        gender: "male", advancedClassName: "ウォーリア",
+        baseLevel: 1, baseClass: "見習い戦士",
+        baseStats: { hp: 15, str: 5, skl: 2, spd: 3, lck: 7, def: 2, res: 0, con: 8 },
+        growthRates: { hp: 0.70, str: 0.50, skl: 0.35, spd: 0.30, lck: 0.40, def: 0.25, res: 0.20 },
+        isTrainee: true,
+        ccBonus1: { hp: 2, str: 2, skl: 1, spd: 1, lck: 0, def: 0, res: 0, con: 3 },
+        ccBonus2: { hp: 3, str: 1, skl: 2, spd: 0, lck: 0, def: 3, res: 3, con: 2 },
+        ccFlag: 1
+    },
+    {
+        id: "ross_berserker", name: "ロス(狂戦士)", classId: "berserker", className: "狂戦士", defaultWeapon: "killer_axe",
         gender: "male", advancedClassName: "狂戦士",
         baseLevel: 1, baseClass: "見習い戦士",
         baseStats: { hp: 15, str: 5, skl: 2, spd: 3, lck: 7, def: 2, res: 0, con: 8 },
         growthRates: { hp: 0.70, str: 0.50, skl: 0.35, spd: 0.30, lck: 0.40, def: 0.25, res: 0.20 },
-        ccBonus: { hp: 7, str: 2, skl: 3, spd: 1, lck: 0, def: 5, res: 5, con: 5 },
+        isTrainee: true,
+        ccBonus1: { hp: 2, str: 2, skl: 1, spd: 1, lck: 0, def: 0, res: 0, con: 2 },
+        ccBonus2: { hp: 3, str: 2, skl: 2, spd: 3, lck: 0, def: 1, res: 0, con: 2 },
+        ccFlag: 1
+    },
+    {
+        id: "ross_super", name: "ロス(かけだし戦士)", classId: "super_journeyman", className: "かけだし戦士", defaultWeapon: "silver_axe",
+        gender: "male", advancedClassName: "かけだし戦士",
+        baseLevel: 1, baseClass: "見習い戦士",
+        baseStats: { hp: 15, str: 5, skl: 2, spd: 3, lck: 7, def: 2, res: 0, con: 8 },
+        growthRates: { hp: 0.70, str: 0.50, skl: 0.35, spd: 0.30, lck: 0.40, def: 0.25, res: 0.20 },
+        isSuperTrainee: true,
+        ccBonus1: { hp: 0, str: 0, skl: 0, spd: 0, lck: 0, def: 0, res: 0, con: 0 },
+        ccBonus2: { hp: 3, str: 2, skl: 2, spd: 2, lck: 0, def: 2, res: 2, con: 0 },
         ccFlag: 1
     },
     {
@@ -247,13 +319,60 @@ const UNITS = [
         ccBonus: { hp: 0, str: 0, skl: 0, spd: 0, lck: 0, def: 0, res: 0, con: 0 },
         ccFlag: 0
     },
+    // ユアン（見習い→下級→上級の2段階CC）
     {
-        id: "ewan", name: "ユアン", classId: "sage", className: "賢者", defaultWeapon: "elfire",
+        id: "ewan_sage", name: "ユアン(賢者)", classId: "sage", className: "賢者", defaultWeapon: "elfire",
         gender: "male", advancedClassName: "賢者(男)",
         baseLevel: 1, baseClass: "見習い魔道士",
         baseStats: { hp: 15, str: 2, skl: 2, spd: 6, lck: 8, def: 2, res: 4, con: 4 },
         growthRates: { hp: 0.65, str: 0.45, skl: 0.40, spd: 0.45, lck: 0.45, def: 0.15, res: 0.40 },
-        ccBonus: { hp: 7, str: 2, skl: 1, spd: 1, lck: 0, def: 6, res: 6, con: 2 },
+        isTrainee: true,
+        ccBonus1: { hp: 1, str: 1, skl: 2, spd: 1, lck: 0, def: 0, res: 2, con: 1 },
+        ccBonus2: { hp: 4, str: 1, skl: 0, spd: 0, lck: 0, def: 3, res: 3, con: 1 },
+        ccFlag: 1
+    },
+    {
+        id: "ewan_mage_knight", name: "ユアン(マージナイト)", classId: "mage_knight", className: "マージナイト", defaultWeapon: "elfire",
+        gender: "male", advancedClassName: "マージナイト",
+        baseLevel: 1, baseClass: "見習い魔道士",
+        baseStats: { hp: 15, str: 2, skl: 2, spd: 6, lck: 8, def: 2, res: 4, con: 4 },
+        growthRates: { hp: 0.65, str: 0.45, skl: 0.40, spd: 0.45, lck: 0.45, def: 0.15, res: 0.40 },
+        isTrainee: true,
+        ccBonus1: { hp: 1, str: 1, skl: 2, spd: 1, lck: 0, def: 0, res: 2, con: 1 },
+        ccBonus2: { hp: 3, str: 2, skl: 1, spd: 2, lck: 0, def: 2, res: 1, con: 1 },
+        ccFlag: 1
+    },
+    {
+        id: "ewan_druid", name: "ユアン(ドルイド)", classId: "druid", className: "ドルイド", defaultWeapon: "flux",
+        gender: "male", advancedClassName: "ドルイド",
+        baseLevel: 1, baseClass: "見習い魔道士",
+        baseStats: { hp: 15, str: 2, skl: 2, spd: 6, lck: 8, def: 2, res: 4, con: 4 },
+        growthRates: { hp: 0.65, str: 0.45, skl: 0.40, spd: 0.45, lck: 0.45, def: 0.15, res: 0.40 },
+        isTrainee: true,
+        ccBonus1: { hp: 1, str: 2, skl: 1, spd: 1, lck: 0, def: 0, res: 2, con: 2 },
+        ccBonus2: { hp: 4, str: 3, skl: 2, spd: 2, lck: 0, def: 1, res: 0, con: 1 },
+        ccFlag: 1
+    },
+    {
+        id: "ewan_summoner", name: "ユアン(サマナー)", classId: "summoner", className: "サマナー", defaultWeapon: "flux",
+        gender: "male", advancedClassName: "サマナー",
+        baseLevel: 1, baseClass: "見習い魔道士",
+        baseStats: { hp: 15, str: 2, skl: 2, spd: 6, lck: 8, def: 2, res: 4, con: 4 },
+        growthRates: { hp: 0.65, str: 0.45, skl: 0.40, spd: 0.45, lck: 0.45, def: 0.15, res: 0.40 },
+        isTrainee: true,
+        ccBonus1: { hp: 1, str: 2, skl: 1, spd: 1, lck: 0, def: 0, res: 2, con: 2 },
+        ccBonus2: { hp: 3, str: 1, skl: 3, spd: 1, lck: 0, def: 3, res: 1, con: 1 },
+        ccFlag: 1
+    },
+    {
+        id: "ewan_super", name: "ユアン(魔道士見習い)", classId: "super_pupil", className: "魔道士見習い", defaultWeapon: "elfire",
+        gender: "male", advancedClassName: "魔道士見習い",
+        baseLevel: 1, baseClass: "見習い魔道士",
+        baseStats: { hp: 15, str: 2, skl: 2, spd: 6, lck: 8, def: 2, res: 4, con: 4 },
+        growthRates: { hp: 0.65, str: 0.45, skl: 0.40, spd: 0.45, lck: 0.45, def: 0.15, res: 0.40 },
+        isSuperTrainee: true,
+        ccBonus1: { hp: 0, str: 0, skl: 0, spd: 0, lck: 0, def: 0, res: 0, con: 0 },
+        ccBonus2: { hp: 3, str: 2, skl: 2, spd: 2, lck: 0, def: 2, res: 2, con: 0 },
         ccFlag: 1
     },
     {
@@ -297,7 +416,7 @@ const UNITS = [
 
     // ===== クリーチャー =====
     {
-        id: "myrrh", name: "ミルラ", classId: "manakete", className: "マムクート", defaultWeapon: "iron_sword",
+        id: "myrrh", name: "ミルラ", classId: "manakete", className: "マムクート", defaultWeapon: "dragonstone",
         gender: "female", advancedClassName: "マムクート",
         baseLevel: 1, baseClass: "マムクート",
         baseStats: { hp: 15, str: 2, skl: 4, spd: 3, lck: 5, def: 2, res: 6, con: 4 },
@@ -338,11 +457,18 @@ function calculateExpectedStats(unit, level, isClassChanged) {
     
     const base = unit.baseStats;
     const growth = unit.growthRates;
-    const ccBonus = unit.ccBonus;
     
     // レベルアップ回数を計算
     let levelUpCount;
-    if (unit.ccFlag === 0 || !isClassChanged) {
+    if (unit.isSuperTrainee && isClassChanged) {
+        // 見習い→見習い2段目→スーパー見習いの3段階CC
+        // 見習いLv.1→10 (10 - baseLevel回) + 見習い2段目Lv.1→20 (19回) + スーパー見習いLv.1→level (level-1回)
+        levelUpCount = (10 - unit.baseLevel) + 19 + (level - 1);
+    } else if (unit.isTrainee && isClassChanged) {
+        // 見習い→下級→上級の3段階CC
+        // 見習いLv.1→10 (10 - baseLevel回) + 下級Lv.1→20 (19回) + 上級Lv.1→level (level-1回)
+        levelUpCount = (10 - unit.baseLevel) + 19 + (level - 1);
+    } else if (unit.ccFlag === 0 || !isClassChanged) {
         // 初期上級職 or クラスチェンジしていない場合
         levelUpCount = level - unit.baseLevel;
     } else {
@@ -366,7 +492,20 @@ function calculateExpectedStats(unit, level, isClassChanged) {
     };
     
     // クラスチェンジボーナスを加算
-    if (isClassChanged && unit.ccFlag === 1) {
+    if (isClassChanged && (unit.isTrainee || unit.isSuperTrainee)) {
+        // 見習い系の2段階CC: ccBonus1 + ccBonus2
+        const cc1 = unit.ccBonus1;
+        const cc2 = unit.ccBonus2;
+        stats.hp += cc1.hp + cc2.hp;
+        stats.str += cc1.str + cc2.str;
+        stats.skl += cc1.skl + cc2.skl;
+        stats.spd += cc1.spd + cc2.spd;
+        stats.lck += cc1.lck + cc2.lck;
+        stats.def += cc1.def + cc2.def;
+        stats.res += cc1.res + cc2.res;
+        stats.con += cc1.con + cc2.con;
+    } else if (isClassChanged && unit.ccFlag === 1) {
+        const ccBonus = unit.ccBonus;
         stats.hp += ccBonus.hp;
         stats.str += ccBonus.str;
         stats.skl += ccBonus.skl;
@@ -451,6 +590,10 @@ const CLASS_CAPS = {
     "ドルイド": { hp: 60, str: 29, skl: 26, spd: 26, lck: 30, def: 21, res: 28 },
     "サマナー": { hp: 60, str: 25, skl: 26, spd: 26, lck: 30, def: 21, res: 28 },
     "マムクート": { hp: 60, str: 30, skl: 30, spd: 27, lck: 30, def: 30, res: 30 },
+    // === スーパー見習い（全ステ30のロマン枠） ===
+    "かけだし戦士": { hp: 60, str: 30, skl: 30, spd: 30, lck: 30, def: 30, res: 30 },
+    "新人兵士": { hp: 60, str: 30, skl: 30, spd: 30, lck: 30, def: 30, res: 30 },
+    "魔道士見習い": { hp: 60, str: 30, skl: 30, spd: 30, lck: 30, def: 30, res: 30 },
 };
 
 /**

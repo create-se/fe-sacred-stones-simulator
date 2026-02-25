@@ -70,6 +70,11 @@ function onUnitChange() {
             ccCheckbox.checked = true;
             ccCheckbox.disabled = true;
             levelInput.max = 20;
+        } else if (unit.isTrainee || unit.isSuperTrainee) {
+            // 見習いユニット（3段階CC）は常にCC済みとして扱う
+            ccCheckbox.checked = true;
+            ccCheckbox.disabled = true;
+            levelInput.max = 20;
         } else {
             // クラスチェンジ可能なユニット
             ccCheckbox.checked = true;
@@ -135,6 +140,7 @@ function initWeaponSelect() {
         'anima': { label: '理魔法', weapons: [] },
         'light': { label: '光魔法', weapons: [] },
         'dark': { label: '闇魔法', weapons: [] },
+        'dragon': { label: '竜石・ブレス', weapons: [] },
     };
     
     // 武器をカテゴリに振り分け
@@ -366,7 +372,7 @@ function calculateBattleStats(unit, weapon, target, classId) {
     }
     
     // 攻撃力計算（魔法か物理か判定）
-    const isMagic = ['anima', 'light', 'dark'].includes(weapon.type);
+    const isMagic = ['anima', 'light', 'dark', 'dragon'].includes(weapon.type);
     
     // 固定ダメージ武器の判定
     let damage;
